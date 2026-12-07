@@ -60,7 +60,7 @@ Al hacer clic en una zona se abre un panel junto al mouse:
 
 **Mover el panel:** arrástralo desde su parte de arriba (la franja oscura). La próxima vez se abre en el mismo lugar; si ese lugar ya no está en ninguna pantalla, se abre junto al mouse.
 
-**Escribir en una página (por ejemplo, un inicio de sesión):** haz clic en la zona sobre el campo y escribe con el teclado. Desde el panel, **⌨ Escribir** abre un cuadro: escribe el texto y pulsa **Enviar texto** (o Enter); **⇥ Tab** pasa al campo siguiente y **↵ Enter** envía el formulario. Desde IGPDesk funciona igual y el texto no se guarda en ningún lado.
+**Escribir en una página (por ejemplo, un inicio de sesión):** en el equipo de las pantallas, haz clic en la zona sobre el campo y escribe con el teclado. Desde otro equipo con IGPDesk usa **⌨ Escribir** (en el panel de la zona): escribe el texto y pulsa **Enviar texto** (o Enter); **⇥ Tab** pasa al campo siguiente y **↵ Enter** envía el formulario. Funciona aunque la zona no esté al frente y, si en la página no hay ningún campo elegido, escribe en el primero. El texto no se guarda en ningún lado. Si el navegador de las pantallas ya estaba abierto antes de actualizar IGP_Soft, pulsa una vez **⚙ Ajustes → Rendimiento → ⟳ Recargar todo ahora** para que **⌨ Escribir** use esta forma.
 
 **Llenar un monitor sin volver a abrir el panel:** activa **⇥ Seguir a la siguiente** (se ve marcado en azul). Cada vez que eliges algo, el panel pasa solo a la siguiente zona libre del monitor (el dibujito de arriba marca cuál). Cuando no quedan zonas libres, se cierra. La opción se recuerda.
 

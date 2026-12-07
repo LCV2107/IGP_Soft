@@ -652,6 +652,7 @@ internal static class WindowManager
                 if (dpi > 0) scale = dpi / 96.0;
             }
 
+            int? puerto = running ? null : DepuracionNavegador.PuertoLibre();
             var psi = new ProcessStartInfo
             {
                 FileName = browser.ExePath,
@@ -686,6 +687,7 @@ internal static class WindowManager
                 if (sinGpu) psi.ArgumentList.Add("--disable-gpu");
                 psi.ArgumentList.Add("--disable-search-engine-choice-screen");
                 psi.ArgumentList.Add("--autoplay-policy=no-user-gesture-required");
+                if (puerto is int pc) psi.ArgumentList.Add($"--remote-debugging-port={pc}");
                 psi.ArgumentList.Add($"--window-position={onScreen.X},{onScreen.Y}");
                 psi.ArgumentList.Add($"--window-size={area.Width},{area.Height}");
                 if (running) psi.ArgumentList.Add("--new-window");
@@ -702,6 +704,11 @@ internal static class WindowManager
                 if (!running) WriteFirefoxProfile(profileDir, onScreen, scale);
                 psi.ArgumentList.Add("-profile");
                 psi.ArgumentList.Add(profileDir);
+                if (puerto is int pf)
+                {
+                    psi.ArgumentList.Add("--remote-debugging-port");
+                    psi.ArgumentList.Add(pf.ToString());
+                }
                 if (running) psi.ArgumentList.Add("-new-window");
                 psi.ArgumentList.Add(url);
             }
@@ -709,6 +716,7 @@ internal static class WindowManager
             try
             {
                 Process? started = Process.Start(psi);
+                if (started is not null && puerto is int p) DepuracionNavegador.GuardarPuerto(profileDir, p);
                 if (started is not null)
                 {
                     started.OutputDataReceived += static (_, _) => { };
@@ -1296,6 +1304,7 @@ internal static class WindowManager
                 "user_pref(\"datareporting.policy.dataSubmissionPolicyBypassNotification\", true);\n" +
                 "user_pref(\"media.autoplay.default\", 0);\n" +
                 "user_pref(\"media.autoplay.blocking_policy\", 0);\n" +
+                "user_pref(\"remote.prefs.recommended\", false);\n" +
                 "user_pref(\"datareporting.policy.dataSubmissionEnabled\", false);\n" +
                 "user_pref(\"datareporting.healthreport.uploadEnabled\", false);\n" +
                 "user_pref(\"toolkit.telemetry.reportingpolicy.firstRun\", false);\n" +

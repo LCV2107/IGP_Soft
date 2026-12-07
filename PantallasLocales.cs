@@ -1811,17 +1811,20 @@ internal sealed class PantallasLocales : IPantallas, IDisposable
         return Ok();
     }
 
-    public Task<Resultado> EscribirEnZona(string monitor, int zona, string texto)
+    public async Task<Resultado> EscribirEnZona(string monitor, int zona, string texto)
     {
-        if (texto.Length is 0 or > 2000) return Task.FromResult(Resultado.Falla("texto_no_valido"));
-        if (FindMonitor(monitor) is not { } t) return NoMonitor();
-        if (t.Segments.FirstOrDefault(s => s.Index == zona) is not { } seg) return NoZona();
+        if (texto.Length is 0 or > 2000) return Resultado.Falla("texto_no_valido");
+        if (FindMonitor(monitor) is not { } t) return await NoMonitor();
+        if (t.Segments.FirstOrDefault(s => s.Index == zona) is not { } seg) return await NoZona();
         if (seg.Launched is not { Closed: false } w || !NativeMethods.IsWindow(w.Hwnd) ||
             !_surfaces.TryGetValue(t.Device, out DisplaySurface? surface) || surface.IsDisposed)
-            return Task.FromResult(Resultado.Falla("zona_vacia"));
-        return Task.FromResult(EscrituraZona.Escribir(surface.Handle, w.Hwnd, texto)
+            return Resultado.Falla("zona_vacia");
+        if (!w.Attached && !w.Native && Browser is { } b &&
+            await DepuracionNavegador.Escribir(b.Family, w.ProfileDir, WindowManager.Titulo(w.Hwnd), seg.Link?.Url, texto))
+            return Resultado.Bien;
+        return EscrituraZona.Escribir(surface.Handle, w.Hwnd, texto)
             ? Resultado.Bien
-            : new Resultado(false, "sin_foco", "Escribir", "Windows no dejó poner la zona al frente. Haz clic en la zona y vuelve a intentarlo.", Nivel.Aviso));
+            : new Resultado(false, "sin_foco", "Escribir", "Windows no dejó poner la zona al frente. Haz clic en la zona y vuelve a intentarlo.", Nivel.Aviso);
     }
 
     public Task<Resultado> NavegarWeb(string monitor, int zona, string accion)
